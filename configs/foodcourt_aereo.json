@@ -1,0 +1,954 @@
+{
+    "video_source": "videos/crea_este_video_manten_la_cam.mp4",
+    "anchors": ["CENTER"],
+    "zonas": [
+        {
+            "nombre": "Fila 1",
+            "aforo_maximo": 15,
+            "polygon": [
+                [
+                    208,
+                    448
+                ],
+                [
+                    3,
+                    461
+                ],
+                [
+                    1,
+                    378
+                ],
+                [
+                    3,
+                    361
+                ],
+                [
+                    227,
+                    354
+                ]
+            ]
+        },
+        {
+            "nombre": "Fila 2",
+            "aforo_maximo": 15,
+            "polygon": [
+                [
+                    413,
+                    452
+                ],
+                [
+                    214,
+                    450
+                ],
+                [
+                    235,
+                    358
+                ],
+                [
+                    421,
+                    353
+                ]
+            ]
+        },
+        {
+            "nombre": "Fila 3",
+            "aforo_maximo": 15,
+            "polygon": [
+                [
+                    635,
+                    434
+                ],
+                [
+                    438,
+                    445
+                ],
+                [
+                    433,
+                    357
+                ],
+                [
+                    627,
+                    348
+                ]
+            ]
+        },
+        {
+            "nombre": "Fila 4",
+            "aforo_maximo": 15,
+            "polygon": [
+                [
+                    853,
+                    411
+                ],
+                [
+                    653,
+                    437
+                ],
+                [
+                    635,
+                    354
+                ],
+                [
+                    833,
+                    341
+                ],
+                [
+                    863,
+                    405
+                ]
+            ]
+        },
+        {
+            "nombre": "Fila 5",
+            "aforo_maximo": 15,
+            "polygon": [
+                [
+                    1072,
+                    390
+                ],
+                [
+                    884,
+                    408
+                ],
+                [
+                    848,
+                    348
+                ],
+                [
+                    1030,
+                    333
+                ]
+            ]
+        },
+        {
+            "nombre": "Fila 6",
+            "aforo_maximo": 15,
+            "polygon": [
+                [
+                    1207,
+                    359
+                ],
+                [
+                    1071,
+                    390
+                ],
+                [
+                    1042,
+                    329
+                ],
+                [
+                    1177,
+                    312
+                ]
+            ]
+        },
+        {
+            "nombre": "Fila 7",
+            "aforo_maximo": 15,
+            "polygon": [
+                [
+                    1275,
+                    340
+                ],
+                [
+                    1216,
+                    351
+                ],
+                [
+                    1185,
+                    308
+                ],
+                [
+                    1272,
+                    285
+                ]
+            ]
+        },
+        {
+            "nombre": "Mesa 1",
+            "aforo_maximo": 6,
+            "polygon": [
+                [
+                    4,
+                    664
+                ],
+                [
+                    112,
+                    666
+                ],
+                [
+                    113,
+                    714
+                ],
+                [
+                    4,
+                    717
+                ]
+            ]
+        },
+        {
+            "nombre": "Mesa 2",
+            "aforo_maximo": 6,
+            "polygon": [
+                [
+                    305,
+                    717
+                ],
+                [
+                    122,
+                    714
+                ],
+                [
+                    127,
+                    642
+                ],
+                [
+                    311,
+                    644
+                ]
+            ]
+        },
+        {
+            "nombre": "Mesa 3",
+            "aforo_maximo": 6,
+            "polygon": [
+                [
+                    523,
+                    717
+                ],
+                [
+                    346,
+                    716
+                ],
+                [
+                    352,
+                    613
+                ],
+                [
+                    353,
+                    592
+                ],
+                [
+                    521,
+                    588
+                ]
+            ]
+        },
+        {
+            "nombre": "Mesa 4",
+            "aforo_maximo": 6,
+            "polygon": [
+                [
+                    751,
+                    718
+                ],
+                [
+                    752,
+                    632
+                ],
+                [
+                    886,
+                    618
+                ],
+                [
+                    960,
+                    713
+                ]
+            ]
+        },
+        {
+            "nombre": "Mesa 5",
+            "aforo_maximo": 6,
+            "polygon": [
+                [
+                    1137,
+                    719
+                ],
+                [
+                    972,
+                    716
+                ],
+                [
+                    924,
+                    615
+                ],
+                [
+                    1059,
+                    574
+                ],
+                [
+                    1116,
+                    620
+                ]
+            ]
+        },
+        {
+            "nombre": "Mesa 6",
+            "aforo_maximo": 6,
+            "polygon": [
+                [
+                    1279,
+                    665
+                ],
+                [
+                    1166,
+                    694
+                ],
+                [
+                    1077,
+                    578
+                ],
+                [
+                    1207,
+                    547
+                ],
+                [
+                    1236,
+                    545
+                ]
+            ]
+        },
+        {
+            "nombre": "Mesa 7",
+            "aforo_maximo": 6,
+            "polygon": [
+                [
+                    119,
+                    646
+                ],
+                [
+                    0,
+                    639
+                ],
+                [
+                    1,
+                    551
+                ],
+                [
+                    143,
+                    544
+                ]
+            ]
+        },
+        {
+            "nombre": "Mesa 8",
+            "aforo_maximo": 6,
+            "polygon": [
+                [
+                    74,
+                    540
+                ],
+                [
+                    2,
+                    537
+                ],
+                [
+                    5,
+                    474
+                ],
+                [
+                    91,
+                    472
+                ]
+            ]
+        },
+        {
+            "nombre": "Mesa 9",
+            "aforo_maximo": 6,
+            "polygon": [
+                [
+                    205,
+                    536
+                ],
+                [
+                    95,
+                    531
+                ],
+                [
+                    96,
+                    460
+                ],
+                [
+                    248,
+                    462
+                ]
+            ]
+        },
+        {
+            "nombre": "Mesa 10",
+            "aforo_maximo": 6,
+            "polygon": [
+                [
+                    309,
+                    631
+                ],
+                [
+                    168,
+                    633
+                ],
+                [
+                    161,
+                    521
+                ],
+                [
+                    319,
+                    523
+                ]
+            ]
+        },
+        {
+            "nombre": "Mesa 11",
+            "aforo_maximo": 6,
+            "polygon": [
+                [
+                    362,
+                    523
+                ],
+                [
+                    245,
+                    512
+                ],
+                [
+                    251,
+                    444
+                ],
+                [
+                    372,
+                    450
+                ]
+            ]
+        },
+        {
+            "nombre": "Mesa 12",
+            "aforo_maximo": 6,
+            "polygon": [
+                [
+                    488,
+                    584
+                ],
+                [
+                    362,
+                    583
+                ],
+                [
+                    372,
+                    496
+                ],
+                [
+                    499,
+                    495
+                ]
+            ]
+        },
+        {
+            "nombre": "Mesa 13",
+            "aforo_maximo": 6,
+            "polygon": [
+                [
+                    530,
+                    493
+                ],
+                [
+                    428,
+                    494
+                ],
+                [
+                    430,
+                    442
+                ],
+                [
+                    530,
+                    446
+                ],
+                [
+                    534,
+                    488
+                ]
+            ]
+        },
+        {
+            "nombre": "Mesa 14",
+            "aforo_maximo": 6,
+            "polygon": [
+                [
+                    688,
+                    547
+                ],
+                [
+                    561,
+                    563
+                ],
+                [
+                    563,
+                    487
+                ],
+                [
+                    664,
+                    483
+                ]
+            ]
+        },
+        {
+            "nombre": "Mesa 15",
+            "aforo_maximo": 6,
+            "polygon": [
+                [
+                    660,
+                    478
+                ],
+                [
+                    567,
+                    485
+                ],
+                [
+                    560,
+                    448
+                ],
+                [
+                    649,
+                    434
+                ]
+            ]
+        },
+        {
+            "nombre": "Mesa 16",
+            "aforo_maximo": 6,
+            "polygon": [
+                [
+                    800,
+                    475
+                ],
+                [
+                    689,
+                    495
+                ],
+                [
+                    672,
+                    435
+                ],
+                [
+                    787,
+                    424
+                ]
+            ]
+        },
+        {
+            "nombre": "Mesa 17",
+            "aforo_maximo": 6,
+            "polygon": [
+                [
+                    824,
+                    531
+                ],
+                [
+                    711,
+                    563
+                ],
+                [
+                    695,
+                    499
+                ],
+                [
+                    801,
+                    470
+                ]
+            ]
+        },
+        {
+            "nombre": "Mesa 18",
+            "aforo_maximo": 6,
+            "polygon": [
+                [
+                    887,
+                    614
+                ],
+                [
+                    751,
+                    622
+                ],
+                [
+                    731,
+                    536
+                ],
+                [
+                    852,
+                    514
+                ],
+                [
+                    897,
+                    596
+                ]
+            ]
+        },
+        {
+            "nombre": "Mesa 19",
+            "aforo_maximo": 6,
+            "polygon": [
+                [
+                    997,
+                    578
+                ],
+                [
+                    904,
+                    592
+                ],
+                [
+                    872,
+                    513
+                ],
+                [
+                    962,
+                    487
+                ],
+                [
+                    995,
+                    504
+                ],
+                [
+                    1016,
+                    554
+                ]
+            ]
+        },
+        {
+            "nombre": "Mesa 20",
+            "aforo_maximo": 6,
+            "polygon": [
+                [
+                    1131,
+                    547
+                ],
+                [
+                    1038,
+                    566
+                ],
+                [
+                    884,
+                    443
+                ],
+                [
+                    905,
+                    416
+                ],
+                [
+                    980,
+                    408
+                ],
+                [
+                    1018,
+                    408
+                ],
+                [
+                    1081,
+                    464
+                ],
+                [
+                    1144,
+                    517
+                ]
+            ]
+        },
+        {
+            "nombre": "Mesa 21",
+            "aforo_maximo": 6,
+            "polygon": [
+                [
+                    1264,
+                    518
+                ],
+                [
+                    1181,
+                    536
+                ],
+                [
+                    1061,
+                    436
+                ],
+                [
+                    1139,
+                    408
+                ]
+            ]
+        },
+        {
+            "nombre": "Mesa 22",
+            "aforo_maximo": 6,
+            "polygon": [
+                [
+                    1274,
+                    496
+                ],
+                [
+                    1176,
+                    427
+                ],
+                [
+                    1202,
+                    397
+                ],
+                [
+                    1260,
+                    390
+                ]
+            ]
+        },
+        {
+            "nombre": "Mesa 23",
+            "aforo_maximo": 6,
+            "polygon": [
+                [
+                    886,
+                    464
+                ],
+                [
+                    807,
+                    472
+                ],
+                [
+                    795,
+                    423
+                ],
+                [
+                    890,
+                    409
+                ]
+            ]
+        },
+        {
+            "nombre": "Mesa 24",
+            "aforo_maximo": 6,
+            "polygon": [
+                [
+                    919,
+                    499
+                ],
+                [
+                    833,
+                    513
+                ],
+                [
+                    821,
+                    467
+                ],
+                [
+                    879,
+                    450
+                ],
+                [
+                    928,
+                    481
+                ]
+            ]
+        },
+        {
+            "nombre": "Mostrador 1",
+            "aforo_maximo": 8,
+            "polygon": [
+                [
+                    207,
+                    326
+                ],
+                [
+                    9,
+                    333
+                ],
+                [
+                    10,
+                    275
+                ],
+                [
+                    203,
+                    261
+                ]
+            ]
+        },
+        {
+            "nombre": "Mostrador 2",
+            "aforo_maximo": 8,
+            "polygon": [
+                [
+                    398,
+                    318
+                ],
+                [
+                    247,
+                    319
+                ],
+                [
+                    246,
+                    276
+                ],
+                [
+                    407,
+                    267
+                ]
+            ]
+        },
+        {
+            "nombre": "Mostrador 3",
+            "aforo_maximo": 8,
+            "polygon": [
+                [
+                    814,
+                    303
+                ],
+                [
+                    649,
+                    312
+                ],
+                [
+                    641,
+                    263
+                ],
+                [
+                    826,
+                    255
+                ]
+            ]
+        },
+        {
+            "nombre": "Mostrador 4",
+            "aforo_maximo": 8,
+            "polygon": [
+                [
+                    1018,
+                    298
+                ],
+                [
+                    842,
+                    311
+                ],
+                [
+                    839,
+                    261
+                ],
+                [
+                    1018,
+                    253
+                ]
+            ]
+        },
+        {
+            "nombre": "Mostrador 5",
+            "aforo_maximo": 8,
+            "polygon": [
+                [
+                    1172,
+                    288
+                ],
+                [
+                    1046,
+                    306
+                ],
+                [
+                    1036,
+                    249
+                ],
+                [
+                    1176,
+                    248
+                ]
+            ]
+        },
+        {
+            "nombre": "Mostrador 6",
+            "aforo_maximo": 8,
+            "polygon": [
+                [
+                    1273,
+                    278
+                ],
+                [
+                    1200,
+                    289
+                ],
+                [
+                    1200,
+                    240
+                ]
+            ]
+        }
+    ],
+    "modulos": {
+        "occupancy": {
+            "activo": true,
+            "marcador": "ambos",
+            "dibujar_bbox_todas": true,
+            "barras": false,
+            "intervalo_registro_seg": 5
+        },
+        "time_in_zone": {
+            "activo": false
+        },
+        "line_crossing": {
+            "activo": false
+        },
+        "analytics": {
+            "activo": true,
+            "aforo_maximo_total": 100,
+            "hora_inicio": 10,
+            "hora_actual": 19,
+            "hora_fin": 22
+        },
+        "zone_analysis": {
+            "activo": true,
+            "grupos": [
+                {
+                    "nombre": "Filas de espera",
+                    "metrica": "conteo",
+                    "zonas": [
+                        "Fila 1",
+                        "Fila 2",
+                        "Fila 3",
+                        "Fila 4",
+                        "Fila 5",
+                        "Fila 6",
+                        "Fila 7"
+                    ]
+                },
+                {
+                    "nombre": "Mesas",
+                    "metrica": "ocupacion",
+                    "zonas": [
+                        "Mesa 1",
+                        "Mesa 2",
+                        "Mesa 3",
+                        "Mesa 4",
+                        "Mesa 5",
+                        "Mesa 6",
+                        "Mesa 7",
+                        "Mesa 8",
+                        "Mesa 9",
+                        "Mesa 10",
+                        "Mesa 11",
+                        "Mesa 12",
+                        "Mesa 13",
+                        "Mesa 14",
+                        "Mesa 15",
+                        "Mesa 16",
+                        "Mesa 17",
+                        "Mesa 18",
+                        "Mesa 19",
+                        "Mesa 20",
+                        "Mesa 21",
+                        "Mesa 22",
+                        "Mesa 23",
+                        "Mesa 24"
+                    ]
+                },
+                {
+                    "nombre": "Mostradores",
+                    "metrica": "atencion",
+                    "zonas": [
+                        "Mostrador 1",
+                        "Mostrador 2",
+                        "Mostrador 3",
+                        "Mostrador 4",
+                        "Mostrador 5",
+                        "Mostrador 6"
+                    ]
+                }
+            ]
+        }
+    }
+}

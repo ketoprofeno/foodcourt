@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aforo Food Court · Administrador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAFAF8;
+    --panel:#FFFFFF;
+    --border:#E4E2DC;
+    --text:#1C1C1A;
+    --muted:#8A8880;
+    --muted-2:#B7B5AD;
+    --accent:#3457D5;
+    --accent-soft:#EEF1FC;
+    --alert:#C4432E;
+    --alert-soft:#FBEDE9;
+    --ok:#3A8A5D;
+    --ok-soft:#EAF4EE;
+    --font:'Inter',sans-serif;
+    --mono:'IBM Plex Mono',monospace;
+    --r:7px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--bg); color:var(--text); font-family:var(--font); font-size:14px;}
+  .wrap{max-width:1180px; margin:0 auto; padding:28px 24px 60px;}
+
+  .topbar{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:26px; flex-wrap:wrap; gap:14px;}
+  .brand{font-size:12px; font-family:var(--mono); text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin-bottom:6px;}
+  h1{margin:0; font-size:24px; font-weight:700; letter-spacing:-.01em;}
+  .top-right{display:flex; gap:10px; align-items:center;}
+  .live{display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11.5px; color:var(--ok); border:1px solid var(--border); background:var(--panel); padding:8px 12px; border-radius:var(--r);}
+  .live .d{width:6px; height:6px; border-radius:50%; background:var(--ok); animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+  .dl-btn{
+    font-family:var(--mono); font-size:11.5px; border:1px solid var(--border); background:var(--panel); color:var(--text);
+    padding:8px 12px; border-radius:var(--r); cursor:pointer;
+  }
+  .dl-btn:hover{border-color:var(--accent); color:var(--accent);}
+
+  .filters{
+    display:flex; gap:20px; flex-wrap:wrap; align-items:flex-end;
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--r); padding:16px 18px; margin-bottom:22px;
+  }
+  .f-group{display:flex; flex-direction:column; gap:8px;}
+  .f-label{font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted);}
+  .day-tabs{display:flex; gap:4px; flex-wrap:wrap;}
+  .day-tab{
+    font-family:var(--mono); font-size:12px; padding:7px 12px; border-radius:5px; border:1px solid var(--border);
+    background:var(--bg); color:var(--muted); cursor:pointer;
+  }
+  .day-tab.active{background:var(--text); color:#fff; border-color:var(--text);}
+  select{
+    font-family:var(--mono); font-size:12.5px; padding:8px 10px; border-radius:5px; border:1px solid var(--border);
+    background:var(--bg); color:var(--text); min-width:180px;
+  }
+  .hour-range{display:flex; align-items:center; gap:10px; font-family:var(--mono); font-size:12px; color:var(--muted);}
+  .hour-range input[type=range]{accent-color:var(--accent); width:120px;}
+
+  .s-label{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 10px;}
+
+  /* HERO HEADCOUNT */
+  .hero{
+    background:var(--text); color:#fff; border-radius:var(--r); padding:22px 26px; margin-bottom:16px;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:18px;
+  }
+  .hero .l{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:#B7B5AD;}
+  .hero .v{font-size:44px; font-weight:700; margin-top:4px; line-height:1;}
+  .hero .v small{font-size:15px; font-weight:500; color:#B7B5AD; margin-left:4px;}
+  .hero .sub{font-size:12.5px; color:#B7B5AD; margin-top:6px;}
+  .hero-stats{display:flex; gap:26px; flex-wrap:wrap;}
+  .hero-stat{text-align:right;}
+  .hero-stat .hl{font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:#8A8880;}
+  .hero-stat .hv{font-family:var(--mono); font-size:18px; font-weight:600; margin-top:3px;}
+
+  .row{display:grid; grid-template-columns:2fr 1fr; gap:16px; margin-bottom:16px; align-items:start;}
+  @media (max-width:860px){.row{grid-template-columns:1fr;}}
+  .card{background:var(--panel); border:1px solid var(--border); border-radius:var(--r); padding:18px;}
+  .card-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;}
+  .card-title{font-weight:600; font-size:14.5px;}
+  .card-sub{font-family:var(--mono); font-size:11px; color:var(--muted);}
+
+  .chart-container{position:relative; width:100%; height:300px;}
+  .chart-container svg{width:100%; height:100%; display:block; overflow:visible;}
+  .chart-tooltip{
+    position:absolute; pointer-events:none; background:#1C1C1A; color:#fff; font-family:var(--mono); font-size:11px;
+    padding:5px 8px; border-radius:5px; transform:translate(-50%,-115%); white-space:nowrap; opacity:0; transition:opacity .1s;
+  }
+
+  .alert-item{display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px solid var(--border);}
+  .alert-item:last-child{border-bottom:none;}
+  .alert-dot{width:7px; height:7px; border-radius:50%; margin-top:5px; flex-shrink:0;}
+  .alert-dot.high{background:var(--alert);}
+  .alert-text{font-size:12.5px; line-height:1.5;}
+  .alert-text b{font-weight:600;}
+  .alert-text .t{font-family:var(--mono); font-size:11px; color:var(--muted); display:block; margin-top:2px;}
+  .empty-state{font-size:12.5px; color:var(--muted); padding:14px 0; text-align:center;}
+  .alerts-scroll{max-height:270px; overflow-y:auto;}
+
+  .kpi-row{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:16px;}
+  @media (max-width:860px){.kpi-row{grid-template-columns:repeat(2,1fr);}}
+  .kpi{background:var(--panel); border:1px solid var(--border); border-radius:var(--r); padding:16px;}
+  .kpi .l{font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted);}
+  .kpi .v{font-size:22px; font-weight:700; margin-top:6px;}
+  .kpi .v small{font-size:12px; font-weight:500; color:var(--muted);}
+  .kpi .sub{font-size:11.5px; color:var(--muted); margin-top:3px;}
+
+  .rank-card{background:var(--panel); border:1px solid var(--border); border-radius:var(--r); padding:18px; margin-bottom:22px;}
+  .rank-list{display:flex; flex-direction:column; gap:10px; margin-top:12px;}
+  .rank-row{display:grid; grid-template-columns:130px 1fr 48px; align-items:center; gap:10px;}
+  .rank-name{font-size:12.5px;}
+  .rank-bar-bg{background:var(--bg); border:1px solid var(--border); border-radius:4px; height:9px; overflow:hidden;}
+  .rank-bar-fill{height:100%; background:var(--accent); border-radius:4px 0 0 4px;}
+  .rank-bar-fill.min{background:var(--muted-2);}
+  .rank-val{font-family:var(--mono); font-size:11.5px; color:var(--muted); text-align:right;}
+
+  .chat-card{background:var(--panel); border:1px solid var(--border); border-radius:var(--r); overflow:hidden;}
+  .chat-head{padding:14px 18px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;}
+  .chat-body{height:280px; overflow-y:auto; padding:16px 18px; display:flex; flex-direction:column; gap:10px;}
+  .msg{max-width:80%; padding:9px 12px; border-radius:8px; font-size:13px; line-height:1.5;}
+  .msg.bot{background:var(--bg); border:1px solid var(--border); align-self:flex-start;}
+  .msg.user{background:var(--accent-soft); border:1px solid #D7DEF7; align-self:flex-end;}
+  .msg.typing{display:flex; gap:4px; padding:11px 13px;}
+  .msg.typing span{width:5px; height:5px; border-radius:50%; background:var(--muted); animation:blink 1.2s infinite;}
+  .msg.typing span:nth-child(2){animation-delay:.2s;} .msg.typing span:nth-child(3){animation-delay:.4s;}
+  @keyframes blink{0%,80%,100%{opacity:.25;}40%{opacity:1;}}
+  .sugg-row{display:flex; gap:8px; flex-wrap:wrap; padding:0 18px 12px;}
+  .sugg{font-family:var(--mono); font-size:10.5px; padding:5px 9px; border-radius:14px; border:1px solid var(--border); color:var(--muted); cursor:pointer; background:var(--bg);}
+  .sugg:hover{border-color:var(--accent); color:var(--accent);}
+  .chat-input{display:flex; gap:8px; padding:12px 18px; border-top:1px solid var(--border);}
+  .chat-input input{flex:1; border:1px solid var(--border); border-radius:6px; padding:10px 12px; font-family:var(--font); font-size:13px; background:var(--bg); color:var(--text);}
+  .chat-input button{background:var(--text); color:#fff; border:none; border-radius:6px; padding:0 16px; font-family:var(--mono); font-size:12px; cursor:pointer;}
+  .chat-input button:disabled{opacity:.4;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div>
+      <div class="brand">Panel administrador · mockup</div>
+      <h1>Aforo Food Court</h1>
+    </div>
+    <div class="top-right">
+      <button class="dl-btn" id="dlBtn">↓ Descargar dataset (.json)</button>
+      <div class="live"><span class="d"></span>DATOS SIMULADOS — 5 DÍAS · DEMO LOCAL</div>
+    </div>
+  </div>
+
+  <div class="filters">
+    <div class="f-group">
+      <div class="f-label">Día (5 días simulados)</div>
+      <div class="day-tabs" id="dayTabs"></div>
+    </div>
+    <div class="f-group">
+      <div class="f-label">Horario</div>
+      <div class="hour-range">
+        <span id="hLabel">10:00–22:00</span>
+        <input type="range" id="hMin" min="10" max="22" value="10">
+        <input type="range" id="hMax" min="10" max="22" value="22">
+      </div>
+    </div>
+    <div class="f-group">
+      <div class="f-label">Local</div>
+      <select id="localSelect"></select>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <div class="l">Headcount total · Food Court</div>
+      <div class="v" id="heroValue">0 <small>personas en el rango</small></div>
+      <div class="sub" id="heroSub">—</div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hl">Promedio / hora</div><div class="hv" id="heroAvg">—</div></div>
+      <div class="hero-stat"><div class="hl">Pico del día</div><div class="hv" id="heroPeak">—</div></div>
+      <div class="hero-stat"><div class="hl">Ocupación pico vs aforo</div><div class="hv" id="heroPct">—</div></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Serie de tiempo — afluencia por hora</div>
+          <div class="card-sub" id="chartSub">—</div>
+        </div>
+      </div>
+      <div class="chart-container">
+        <svg id="tsSvg"></svg>
+        <div class="chart-tooltip" id="chartTooltip"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Alertas</div>
+        <div class="card-sub" id="alertSub">—</div>
+      </div>
+      <div class="alerts-scroll" id="alertsList"></div>
+    </div>
+  </div>
+
+  <div class="s-label">KPIs del día seleccionado</div>
+  <div class="kpi-row" id="kpiRow"></div>
+
+  <div class="rank-card">
+    <div class="card-title">Ranking de locales por uso — <span id="rankDay" style="font-weight:400;color:var(--muted);"></span></div>
+    <div class="rank-list" id="rankList"></div>
+  </div>
+
+  <div class="s-label">Consultas a la IA</div>
+  <div class="chat-card">
+    <div class="chat-head">
+      <div class="card-title">Agente de aforo</div>
+      <div class="card-sub">respuestas en base a los datos del panel</div>
+    </div>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="sugg-row" id="suggRow"></div>
+    <div class="chat-input">
+      <input id="chatInput" type="text" placeholder="Ej: ¿qué local tiene más alertas de aforo los viernes?">
+      <button id="chatSend">Enviar</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ================= DATASET SIMULADO ================= */
+/* 5 días (de un rango Lunes-Domingo), 1 registro por hora, 10:00-22:00, 6 locales */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;}}
+const rand = mulberry32(90210);
+
+const DAYS = ["Lunes","Miércoles","Viernes","Sábado","Domingo"]; // 5 días dentro del rango Lun-Dom
+const HOURS = Array.from({length:13},(_,i)=>10+i); // 10..22, cada 1 hora
+
+const LOCALES = [
+  {name:"Burger House",   factor:1.55, cap:45},
+  {name:"Sushi Itto",     factor:1.25, cap:38},
+  {name:"Pizza Corner",   factor:1.05, cap:32},
+  {name:"Comida China",   factor:0.95, cap:28},
+  {name:"Café Central",   factor:0.80, cap:24},
+  {name:"Ensaladas Verde",factor:0.55, cap:18},
+];
+
+function gauss(x,mean,sd,amp){return amp*Math.exp(-Math.pow(x-mean,2)/(2*sd*sd));}
+
+const data = {}; // data[dia][local][hora] = personas
+DAYS.forEach(day=>{
+  const isWeekend = (day==="Viernes" || day==="Sábado" || day==="Domingo");
+  data[day] = {};
+  LOCALES.forEach(loc=>{
+    data[day][loc.name] = {};
+    HOURS.forEach(h=>{
+      let base = 4 * loc.factor;
+      base += gauss(h, 14, 1.1, 32*loc.factor);   // PEAK ALMUERZO 14:00 -> dominante
+      base += gauss(h, 20, 1.6, 12*loc.factor);   // peak cena, menor
+      if(isWeekend) base *= 1.22;
+      const noise = (rand()-0.5) * 6 * loc.factor;
+      data[day][loc.name][h] = Math.max(1, Math.round(base + noise));
+    });
+  });
+});
+
+function aggregateAllLocales(day, hour){
+  return LOCALES.reduce((s,loc)=> s + data[day][loc.name][hour], 0);
+}
+const AGG_CAP = LOCALES.reduce((s,l)=>s+l.cap,0);
+
+/* Botón de descarga del dataset generado (mismo dataset que alimenta la landing) */
+document.getElementById('dlBtn').onclick = ()=>{
+  const flat = [];
+  DAYS.forEach(day=> LOCALES.forEach(loc=> HOURS.forEach(h=>{
+    flat.push({dia:day, local:loc.name, hora:`${String(h).padStart(2,'0')}:00`, personas:data[day][loc.name][h], aforo_maximo:loc.cap});
+  })));
+  const blob = new Blob([JSON.stringify(flat, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'aforo_dataset_simulado.json'; a.click();
+  URL.revokeObjectURL(url);
+};
+
+/* ================= STATE ================= */
+let state = { day: DAYS[2], hMin:10, hMax:22, local:"__ALL__" }; // Viernes por defecto
+
+/* ================= FILTER UI ================= */
+const dayTabs = document.getElementById('dayTabs');
+DAYS.forEach(day=>{
+  const tab = document.createElement('span');
+  tab.className = 'day-tab' + (day===state.day?' active':'');
+  tab.textContent = day;
+  tab.onclick = ()=>{ state.day = day; document.querySelectorAll('.day-tab').forEach(t=>t.classList.remove('active')); tab.classList.add('active'); renderAll(); };
+  dayTabs.appendChild(tab);
+});
+
+const localSelect = document.getElementById('localSelect');
+const optAll = document.createElement('option'); optAll.value="__ALL__"; optAll.textContent="Todos los locales";
+localSelect.appendChild(optAll);
+LOCALES.forEach(l=>{ const o=document.createElement('option'); o.value=l.name; o.textContent=l.name; localSelect.appendChild(o); });
+localSelect.onchange = ()=>{ state.local = localSelect.value; renderAll(); };
+
+const hMinEl = document.getElementById('hMin');
+const hMaxEl = document.getElementById('hMax');
+function syncHours(){
+  state.hMin = Math.min(+hMinEl.value, +hMaxEl.value);
+  state.hMax = Math.max(+hMinEl.value, +hMaxEl.value);
+  document.getElementById('hLabel').textContent = `${state.hMin}:00–${state.hMax}:00`;
+}
+hMinEl.oninput = ()=>{ syncHours(); renderAll(); };
+hMaxEl.oninput = ()=>{ syncHours(); renderAll(); };
+
+/* ================= CHART (SVG nativo, sin librerías externas) ================= */
+function currentSeries(){
+  const hours = HOURS.filter(h=>h>=state.hMin && h<=state.hMax);
+  const values = hours.map(h => state.local==="__ALL__" ? aggregateAllLocales(state.day,h) : data[state.day][state.local][h]);
+  const cap = state.local==="__ALL__" ? AGG_CAP : LOCALES.find(l=>l.name===state.local).cap;
+  return {hours, values, cap};
+}
+
+const svgNS = "http://www.w3.org/2000/svg";
+function renderChart(){
+  const {hours, values, cap} = currentSeries();
+  document.getElementById('chartSub').textContent =
+    `${state.day} · ${state.local==="__ALL__" ? "Todos los locales" : state.local} · ${state.hMin}:00–${state.hMax}:00`;
+
+  const W = 760, H = 300, padL = 40, padR = 14, padT = 16, padB = 30;
+  const innerW = W - padL - padR, innerH = H - padT - padB;
+  const maxVal = Math.max(cap, ...values) * 1.15;
+  const n = hours.length;
+
+  const xAt = i => padL + (n<=1 ? innerW/2 : (i/(n-1))*innerW);
+  const yAt = v => padT + innerH - (v/maxVal)*innerH;
+
+  const linePts = values.map((v,i)=>`${xAt(i)},${yAt(v)}`).join(' ');
+  const areaPts = `${xAt(0)},${yAt(0)} ` + linePts + ` ${xAt(n-1)},${yAt(0)}`;
+  const capY = yAt(cap);
+
+  // grid horizontal (4 líneas)
+  let gridLines = '';
+  for(let g=0; g<=4; g++){
+    const gy = padT + (innerH/4)*g;
+    gridLines += `<line x1="${padL}" y1="${gy}" x2="${W-padR}" y2="${gy}" stroke="#F0EFEA" stroke-width="1"/>`;
+  }
+  // labels eje Y
+  let yLabels = '';
+  for(let g=0; g<=4; g++){
+    const gy = padT + (innerH/4)*g;
+    const val = Math.round(maxVal - (maxVal/4)*g);
+    yLabels += `<text x="${padL-8}" y="${gy+3}" text-anchor="end" font-family="IBM Plex Mono" font-size="10" fill="#8A8880">${val}</text>`;
+  }
+  // labels eje X + puntos
+  let xLabels = '', points = '';
+  hours.forEach((h,i)=>{
+    xLabels += `<text x="${xAt(i)}" y="${H-8}" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8A8880">${h}h</text>`;
+    points += `<circle class="pt" data-i="${i}" cx="${xAt(i)}" cy="${yAt(values[i])}" r="4" fill="#3457D5" stroke="#fff" stroke-width="1.5" style="cursor:pointer;"/>`;
+  });
+
+  const svg = document.getElementById('tsSvg');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('preserveAspectRatio','none');
+  svg.innerHTML = `
+    ${gridLines}
+    ${yLabels}
+    <line x1="${padL}" y1="${capY}" x2="${W-padR}" y2="${capY}" stroke="#C4432E" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <text x="${W-padR}" y="${capY-6}" text-anchor="end" font-family="IBM Plex Mono" font-size="10" fill="#C4432E">Aforo máx. ${cap}</text>
+    <polygon points="${areaPts}" fill="rgba(52,87,213,.12)"/>
+    <polyline points="${linePts}" fill="none" stroke="#3457D5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    ${points}
+    ${xLabels}
+  `;
+
+  // tooltip interactivo
+  const tooltip = document.getElementById('chartTooltip');
+  svg.querySelectorAll('.pt').forEach(pt=>{
+    pt.addEventListener('mouseenter', (e)=>{
+      const i = +pt.dataset.i;
+      const rect = svg.getBoundingClientRect();
+      const cx = (xAt(i)/W) * rect.width;
+      const cy = (yAt(values[i])/H) * rect.height;
+      tooltip.style.left = cx+'px';
+      tooltip.style.top = cy+'px';
+      tooltip.textContent = `${hours[i]}:00 — ${values[i]} personas`;
+      tooltip.style.opacity = '1';
+    });
+    pt.addEventListener('mouseleave', ()=>{ tooltip.style.opacity = '0'; });
+  });
+}
+
+/* ================= HERO HEADCOUNT ================= */
+function renderHero(){
+  const {hours, values} = currentSeries();
+  const total = values.reduce((a,b)=>a+b,0);
+  const avg = total/values.length;
+  let peakIdx = 0;
+  values.forEach((v,i)=>{ if(v>values[peakIdx]) peakIdx=i; });
+  const peakVal = values[peakIdx];
+  const peakHour = hours[peakIdx];
+  const capRef = state.local==="__ALL__" ? AGG_CAP : LOCALES.find(l=>l.name===state.local).cap;
+  const pct = Math.round((peakVal/capRef)*100);
+
+  document.getElementById('heroValue').innerHTML = `${total} <small>personas en el rango</small>`;
+  document.getElementById('heroSub').textContent =
+    `${state.day} · ${state.local==="__ALL__" ? "Todos los locales" : state.local} · ${state.hMin}:00–${state.hMax}:00`;
+  document.getElementById('heroAvg').textContent = `${Math.round(avg)} pers/h`;
+  document.getElementById('heroPeak').textContent = `${peakHour}:00 · ${peakVal} pers`;
+  document.getElementById('heroPct').textContent = `${pct}% del aforo máx.`;
+}
+
+/* ================= ALERTS ================= */
+function renderAlerts(){
+  const hours = HOURS.filter(h=>h>=state.hMin && h<=state.hMax);
+  let entries = [];
+  const scopeLocales = state.local==="__ALL__" ? LOCALES : LOCALES.filter(l=>l.name===state.local);
+
+  if(state.local==="__ALL__"){
+    hours.forEach(h=>{
+      const v = aggregateAllLocales(state.day,h);
+      if(v > AGG_CAP) entries.push({local:"Todos los locales (agregado)", hour:h, value:v, cap:AGG_CAP});
+    });
+  }
+  scopeLocales.forEach(loc=>{
+    hours.forEach(h=>{
+      const v = data[state.day][loc.name][h];
+      if(v > loc.cap) entries.push({local:loc.name, hour:h, value:v, cap:loc.cap});
+    });
+  });
+  entries.sort((a,b)=> (b.value-b.cap) - (a.value-a.cap));
+
+  document.getElementById('alertSub').textContent = `${entries.length} evento(s)`;
+  const list = document.getElementById('alertsList');
+  if(entries.length===0){
+    list.innerHTML = `<div class="empty-state">Sin alertas de aforo máximo en este rango.</div>`;
+    return;
+  }
+  list.innerHTML = entries.slice(0,14).map(e=>`
+    <div class="alert-item">
+      <span class="alert-dot high"></span>
+      <div class="alert-text">
+        <b>${e.local}</b> superó su aforo máximo (${e.cap}) con <b>${e.value}</b> personas.
+        <span class="t">${state.day} · ${String(e.hour).padStart(2,'0')}:00 h</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ================= KPIs ================= */
+function renderKpis(){
+  const hours = HOURS.filter(h=>h>=state.hMin && h<=state.hMax);
+
+  const ranking = LOCALES.map(loc=>{
+    const vals = hours.map(h=>data[state.day][loc.name][h]);
+    const avg = vals.reduce((a,b)=>a+b,0)/vals.length;
+    return {name:loc.name, avg, cap:loc.cap};
+  }).sort((a,b)=>b.avg-a.avg);
+
+  const most = ranking[0];
+  const least = ranking[ranking.length-1];
+
+  const totalDay = hours.reduce((s,h)=>s+aggregateAllLocales(state.day,h),0);
+  const peakHourEntry = hours.reduce((best,h)=>{
+    const v = aggregateAllLocales(state.day,h);
+    return v>best.v ? {h,v} : best;
+  }, {h:hours[0], v:-1});
+
+  document.getElementById('kpiRow').innerHTML = `
+    <div class="kpi">
+      <div class="l">Zona más utilizada</div>
+      <div class="v">${most.name}</div>
+      <div class="sub">Promedio ${Math.round(most.avg)} pers./hora</div>
+    </div>
+    <div class="kpi">
+      <div class="l">Zona menos utilizada</div>
+      <div class="v">${least.name}</div>
+      <div class="sub">Promedio ${Math.round(least.avg)} pers./hora</div>
+    </div>
+    <div class="kpi">
+      <div class="l">Personas totales — ${state.day}</div>
+      <div class="v">${totalDay} <small>en el rango</small></div>
+      <div class="sub">${state.hMin}:00–${state.hMax}:00, todos los locales</div>
+    </div>
+    <div class="kpi">
+      <div class="l">Hora peak del día</div>
+      <div class="v">${peakHourEntry.h}:00 <small>h</small></div>
+      <div class="sub">${peakHourEntry.v} personas (almuerzo)</div>
+    </div>
+  `;
+
+  document.getElementById('rankDay').textContent = `${state.day}, ${state.hMin}:00–${state.hMax}:00`;
+  const maxAvg = ranking[0].avg;
+  document.getElementById('rankList').innerHTML = ranking.map((r,i)=>`
+    <div class="rank-row">
+      <div class="rank-name">${r.name}</div>
+      <div class="rank-bar-bg"><div class="rank-bar-fill ${i===ranking.length-1?'min':''}" style="width:${Math.max(4,(r.avg/maxAvg)*100)}%"></div></div>
+      <div class="rank-val">${Math.round(r.avg)}</div>
+    </div>
+  `).join('');
+}
+
+function renderAll(){
+  syncHours();
+  renderChart();
+  renderHero();
+  renderAlerts();
+  renderKpis();
+}
+renderAll();
+window.addEventListener('resize', renderChart);
+
+/* ================= CHAT ================= */
+const chatBody = document.getElementById('chatBody');
+const chatInput = document.getElementById('chatInput');
+const chatSend = document.getElementById('chatSend');
+
+function addMsg(role, html){
+  const div = document.createElement('div');
+  div.className = 'msg ' + (role==='user'?'user':'bot');
+  div.innerHTML = html;
+  chatBody.appendChild(div);
+  chatBody.scrollTop = chatBody.scrollHeight;
+  return div;
+}
+function addTyping(){
+  const div = document.createElement('div'); div.className='msg bot typing';
+  div.innerHTML = '<span></span><span></span><span></span>';
+  chatBody.appendChild(div); chatBody.scrollTop = chatBody.scrollHeight;
+  return div;
+}
+
+function buildDataSummary(){
+  const perLocalAvg = LOCALES.map(loc=>{
+    let all=[];
+    DAYS.forEach(day=> HOURS.forEach(h=> all.push(data[day][loc.name][h])));
+    return {local:loc.name, aforo_maximo:loc.cap, promedio_5dias:Math.round(all.reduce((a,b)=>a+b,0)/all.length)};
+  });
+  const perDayAgg = DAYS.map(day=>{
+    const vals = HOURS.map(h=>aggregateAllLocales(day,h));
+    return {dia:day, promedio_agregado:Math.round(vals.reduce((a,b)=>a+b,0)/vals.length), max_agregado:Math.max(...vals)};
+  });
+  return {
+    dias_simulados: DAYS,
+    locales: perLocalAvg,
+    aforo_maximo_agregado_todos_los_locales: AGG_CAP,
+    hora_peak_tipica: "14:00 (almuerzo), segundo peak menor 20:00 (cena)",
+    resumen_por_dia: perDayAgg,
+    filtro_actual_en_pantalla: { dia: state.day, horario: `${state.hMin}:00-${state.hMax}:00`, local: state.local==="__ALL__"?"Todos":state.local }
+  };
+}
+
+let chatHistory = [];
+async function sendMessage(text){
+  if(!text.trim()) return;
+  addMsg('user', text.replace(/</g,'&lt;'));
+  chatHistory.push({role:'user', content:text});
+  chatInput.value=''; chatSend.disabled = true;
+  const typingEl = addTyping();
+  try{
+    const summary = buildDataSummary();
+    const response = await fetch("/api/chat", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({
+        summary,
+        messages: chatHistory
+      })
+    });
+    if(!response.ok){
+      const err = await response.json().catch(()=>({error:"Error desconocido"}));
+      throw new Error(err.error || "No se pudo consultar el agente");
+    }
+    const dataResp = await response.json();
+    typingEl.remove();
+    const answer = (dataResp.answer || '').trim() || 'No pude generar una respuesta, intenta reformular la pregunta.';
+    addMsg('bot', answer.replace(/</g,'&lt;').replace(/\n/g,'<br>'));
+    chatHistory.push({role:'assistant', content:answer});
+  }catch(err){
+    typingEl.remove();
+    addMsg('bot', 'Ocurrió un error consultando al agente. Intenta nuevamente.');
+    console.error(err);
+  }finally{
+    chatSend.disabled = false; chatInput.focus();
+  }
+}
+chatSend.onclick = ()=>sendMessage(chatInput.value);
+chatInput.addEventListener('keydown', e=>{ if(e.key==='Enter') sendMessage(chatInput.value); });
+
+const suggRow = document.getElementById('suggRow');
+["¿Qué local tiene más riesgo de sobre-aforo?", "¿A qué hora conviene reforzar aseo?", "¿Qué local es el menos usado?", "¿Qué días conviene negociar horario extendido?"]
+.forEach(q=>{
+  const s = document.createElement('span'); s.className='sugg'; s.textContent=q; s.onclick=()=>sendMessage(q);
+  suggRow.appendChild(s);
+});
+
+addMsg('bot', `Hola, soy el agente de aforo. Tengo datos simulados de ${LOCALES.length} locales para ${DAYS.length} días (${DAYS.join(', ')}), con registros cada 1 hora y peak de afluencia a las 14:00 por almuerzo. Pregúntame sobre alertas de aforo, zonas más/menos usadas u horarios recomendados.`);
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+{
+    "video_source": "videos/16251699_x5.mp4",
+    "anchors": ["CENTER"],
+    "modulos": {
+        "time_in_zone": {
+            "activo": true,
+            "zonas": ["Mesa 1", "Mesa 2", "Mostrador"]
+        },
+        "zone_analysis": {
+            "activo": true,
+            "zonas": {
+                "Mesa 1": "permanencia",
+                "Mesa 2": "permanencia",
+                "Mostrador": "atencion",
+                "Pasillo": "conteo"
+            }
+        }
+    },
+    "zonas": [
+        {
+            "nombre": "Pasillo",
+            "aforo_maximo": 15,
+            "polygon": [
+                [
+                    526,
+                    566
+                ],
+                [
+                    130,
+                    565
+                ],
+                [
+                    311,
+                    511
+                ],
+                [
+                    320,
+                    360
+                ],
+                [
+                    554,
+                    352
+                ],
+                [
+                    570,
+                    467
+                ],
+                [
+                    532,
+                    502
+                ],
+                [
+                    531,
+                    561
+                ]
+            ]
+        },
+        {
+            "nombre": "Mesa 1",
+            "aforo_maximo": 8,
+            "polygon": [
+                [
+                    1061,
+                    570
+                ],
+                [
+                    700,
+                    566
+                ],
+                [
+                    692,
+                    514
+                ],
+                [
+                    687,
+                    489
+                ],
+                [
+                    744,
+                    485
+                ],
+                [
+                    862,
+                    481
+                ],
+                [
+                    896,
+                    483
+                ],
+                [
+                    1092,
+                    562
+                ]
+            ]
+        },
+        {
+            "nombre": "Mesa 2",
+            "aforo_maximo": 6,
+            "polygon": [
+                [
+                    1275,
+                    545
+                ],
+                [
+                    1189,
+                    520
+                ],
+                [
+                    1183,
+                    442
+                ],
+                [
+                    1277,
+                    437
+                ]
+            ]
+        },
+        {
+            "nombre": "Mostrador",
+            "aforo_maximo": 10,
+            "polygon": [
+                [
+                    1007,
+                    458
+                ],
+                [
+                    698,
+                    459
+                ],
+                [
+                    692,
+                    357
+                ],
+                [
+                    1004,
+                    363
+                ]
+            ]
+        }
+    ]
+}

@@ -1,0 +1,52 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+ENV/
+
+# ---- Secretos / entorno ----
+.env
+.env.*
+*.key
+secrets.json
+
+# ---- Configuracion local del editor / Claude ----
+.vscode/
+.idea/
+.claude/
+
+# ---- Pesos de modelos (se descargan solos) ----
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# ---- Videos de entrada y salidas renderizadas ----
+videos/
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# ---- Snapshots / frames generados ----
+snapshots/
+snapshots_*/
+
+# ---- Historicos y datos generados en runtime ----
+historico_*.csv
+logs/
+data/reporting/
+
+# ---- Sistema operativo ----
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store

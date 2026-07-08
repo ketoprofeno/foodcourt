@@ -1,0 +1,56 @@
+{
+    "camara_defecto": "foodcourt_demo",
+    "modelo": "yolov8x.pt",
+    "confianza_minima": 0.05,
+    "iou_threshold": 0.35,
+    "nms_threshold": 0.35,
+    "clases": [0],
+    "detector": {
+        "backend": "vitpose_transformers",
+        "person_detector_model": "PekingU/rtdetr_r50vd_coco_o365",
+        "pose_model": "usyd-community/vitpose-plus-huge",
+        "validar_con_pose": false,
+        "pose_score_threshold": 0.05,
+        "pose_min_keypoints": 1,
+        "dataset_index": 0,
+        "anotar_pose": false
+    },
+    "anchors": ["BOTTOM_CENTER"],
+    "ancho_procesamiento": 1280,
+    "imgsz": 1280,
+    "fps_procesamiento": 7,
+    "modulos": {
+        "occupancy": {
+            "activo": true,
+            "marcador": "bbox",
+            "barras": false,
+            "intervalo_registro_seg": 5,
+            "umbrales": {
+                "medio": 0.6,
+                "alto": 0.85
+            }
+        },
+        "time_in_zone": {
+            "activo": true,
+            "timer": "fps"
+        },
+        "line_crossing": {
+            "activo": true
+        },
+        "heatmap": {
+            "activo": false,
+            "opacidad": 0.35,
+            "radio": 25
+        },
+        "analytics": {
+            "activo": true,
+            "hora_inicio": 10,
+            "hora_actual": 19,
+            "hora_fin": 22,
+            "aforo_maximo_total": 100
+        },
+        "zone_analysis": {
+            "activo": true
+        }
+    }
+}
